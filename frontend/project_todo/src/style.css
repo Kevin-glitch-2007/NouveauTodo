@@ -1,0 +1,205 @@
+/* =========================
+   RESET GLOBAL
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================
+   BODY PRINCIPAL
+========================= */
+.back-noire {
+    background-color: black;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================
+   STRUCTURE PAGE
+========================= */
+.page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================
+   BACKGROUND HAUT (IMAGE)
+========================= */
+.bg-top {
+    height: 40vh;
+    background-image: url("./public/back.jfif");
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Titre */
+.bg-top h2 {
+    color: white;
+    letter-spacing: 8px;
+    font-size: 2rem;
+}
+
+/* =========================
+   BACKGROUND BAS
+========================= */
+.bg-bottom {
+    flex: 1;
+    background-color: black;
+}
+
+/* =========================
+   CONTENEUR DES CARTES
+========================= */
+.cards-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: -80px;
+    gap: 16px;
+}
+
+/* =========================
+   STYLE GÉNÉRAL DES CARTES
+========================= */
+.todo-card {
+    width: 100%;
+    max-width: 420px;
+    background: rgb(17, 17, 17);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    padding: 16px 20px;
+}
+
+/* =========================
+   CARTE INPUT
+========================= */
+.new-todo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* =========================
+   INPUT TEXTE
+========================= */
+.todo-text-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #e5e5e5;
+    font-size: 14px;
+}
+
+.todo-text-input::placeholder {
+    color: #9ca3af;
+}
+
+/* =========================
+   LISTE DES TÂCHES
+========================= */
+.steps {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Ligne individuelle */
+.steps label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    cursor: pointer;
+    color: #e5e5e5;
+    border-bottom: 1px solid #2f2f2f;
+}
+
+/* =========================================================
+   CASE RONDE DESIGN
+   🔥 Maintenant en type="checkbox"
+   MAIS visuellement identique à l'ancien radio
+========================================================= */
+.steps input[type="checkbox"] {
+
+    /* Supprime le style natif navigateur */
+    appearance: none;
+
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+
+    /* Bordure + fond sombre */
+    background: linear-gradient(#111, #111) padding-box,
+                linear-gradient(135deg, #7e7e7e) border-box;
+
+    border: 2px solid transparent;
+
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+/* Icône check cachée par défaut */
+.steps input[type="checkbox"]::before {
+    content: "✓";
+    font-size: 12px;
+    color: white;
+    transform: scale(0);
+    transition: 0.15s ease;
+}
+
+/* Quand coché → gradient bleu/violet */
+.steps input[type="checkbox"]:checked {
+    background: linear-gradient(135deg, #3b82f6, #b153dd);
+}
+
+/* Quand coché → on affiche le check */
+.steps input[type="checkbox"]:checked::before {
+    transform: scale(1);
+}
+
+/* =========================
+   FOOTER
+========================= */
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #2f2f2f;
+    padding: 14px 0;
+    font-size: 14px;
+    color: #9ca3af;
+}
+
+/* =========================
+   FILTRES
+========================= */
+.filters {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.filters span {
+    cursor: pointer;
+}
+
+.filters .active {
+    color: #3b82f6;
+    font-weight: bold;
+}
+
+/* =========================
+   TEXTE DRAG
+========================= */
+.drag-text {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 12px;
+    color: #9ca3af;
+}
